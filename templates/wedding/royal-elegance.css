@@ -1,0 +1,332 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --gold: #b8860b;
+    --gold-light: #daa520;
+    --navy: #1a1a3e;
+    --cream: #faf8f5;
+    --maroon: #800020;
+}
+
+body {
+    font-family: 'EB Garamond', serif;
+    color: var(--navy);
+    background: var(--cream);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Cinzel', serif;
+    font-weight: 500;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Hero */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, var(--navy) 0%, #2a2a5e 50%, var(--navy) 100%);
+    color: var(--cream);
+    position: relative;
+    padding: 40px;
+}
+
+.royal-border {
+    position: absolute;
+    inset: 15px;
+    border: 2px solid var(--gold);
+    pointer-events: none;
+}
+
+.royal-border::before,
+.royal-border::after {
+    content: '❖';
+    position: absolute;
+    color: var(--gold);
+    font-size: 1.5rem;
+}
+
+.royal-border::before { top: -12px; left: 50%; transform: translateX(-50%); }
+.royal-border::after { bottom: -12px; left: 50%; transform: translateX(-50%); }
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.crest {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.announcement {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+.wedding-type {
+    font-style: italic;
+    font-size: 1.3rem;
+    margin-bottom: 40px;
+}
+
+.date-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.ornament {
+    color: var(--gold);
+    font-size: 1.2rem;
+}
+
+.date {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+}
+
+/* Countdown */
+.countdown-section {
+    padding: 80px 20px;
+    background: var(--gold);
+    text-align: center;
+    color: var(--navy);
+}
+
+.countdown-section h2 {
+    margin-bottom: 40px;
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.counter {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 25px 35px;
+    border-radius: 10px;
+}
+
+.counter span {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.counter label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Events */
+.events-section {
+    padding: 100px 20px;
+    background: var(--cream);
+}
+
+.events-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+    color: var(--maroon);
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.event-box {
+    background: white;
+    padding: 40px 30px;
+    text-align: center;
+    border: 1px solid var(--gold);
+    position: relative;
+}
+
+.event-box::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(184, 134, 11, 0.3);
+}
+
+.event-icon {
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.event-box h3 {
+    color: var(--maroon);
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.event-date, .event-time {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.event-venue {
+    color: #666;
+    font-style: italic;
+}
+
+/* Venue */
+.venue-section {
+    padding: 100px 20px;
+    background: var(--navy);
+    color: var(--cream);
+    text-align: center;
+}
+
+.venue-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: var(--gold);
+}
+
+.venue-section h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.venue-section p {
+    margin-bottom: 30px;
+}
+
+.venue-section iframe {
+    width: 100%;
+    max-width: 700px;
+    height: 350px;
+    border: 3px solid var(--gold);
+}
+
+/* Gallery */
+.gallery-section {
+    padding: 100px 20px;
+    background: var(--cream);
+}
+
+.gallery-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--maroon);
+    margin-bottom: 50px;
+}
+
+.gallery-masonry {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border: 3px solid var(--gold);
+}
+
+/* RSVP */
+.rsvp-section {
+    padding: 80px 20px;
+    background: var(--maroon);
+    color: var(--cream);
+    text-align: center;
+}
+
+.rsvp-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.rsvp-section p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.rsvp-button {
+    display: inline-block;
+    padding: 15px 50px;
+    background: var(--gold);
+    color: var(--navy);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 3px;
+    transition: all 0.3s;
+}
+
+.rsvp-button:hover {
+    background: var(--gold-light);
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    padding: 60px 20px;
+    background: var(--navy);
+    color: var(--cream);
+    text-align: center;
+}
+
+.footer-crest {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.footer-names {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.credit {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    opacity: 0.6;
+}
+
+.credit a { color: var(--gold); }
+
+@media (max-width: 768px) {
+    .countdown { gap: 20px; }
+    .counter { padding: 20px 25px; }
+    .counter span { font-size: 2.5rem; }
+}

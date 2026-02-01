@@ -1,0 +1,319 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --pink: #f8b4c4;
+    --dark-pink: #e8849b;
+    --cream: #fff8f0;
+    --text: #5a4a42;
+    --gold: #c9a959;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Great Vibes', cursive;
+}
+
+/* Petals Animation */
+.petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    top: -50px;
+    font-size: 1.5rem;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Hero */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fce4ec 0%, #fff8f0 50%, #fce4ec 100%);
+    position: relative;
+    text-align: center;
+    padding: 40px;
+}
+
+.floral-frame {
+    position: absolute;
+    inset: 20px;
+    pointer-events: none;
+}
+
+.corner {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="10" y="60" font-size="50">🌸</text><text x="40" y="30" font-size="30">🌷</text></svg>') no-repeat;
+    background-size: contain;
+}
+
+.top-left { top: 0; left: 0; }
+.top-right { top: 0; right: 0; transform: scaleX(-1); }
+.bottom-left { bottom: 0; left: 0; transform: scaleY(-1); }
+.bottom-right { bottom: 0; right: 0; transform: scale(-1); }
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.save-the-date {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    color: var(--dark-pink);
+    margin-bottom: 15px;
+}
+
+.couple-names {
+    font-size: clamp(3rem, 10vw, 6rem);
+    color: var(--dark-pink);
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.date-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.date-display .day {
+    font-size: 4rem;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.date-display .month-year {
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* Invitation */
+.invitation {
+    padding: 80px 20px;
+    text-align: center;
+    background: white;
+}
+
+.divider {
+    font-size: 2rem;
+    margin: 20px 0;
+}
+
+.invite-text {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+/* Events */
+.events {
+    padding: 80px 20px;
+    background: linear-gradient(to bottom, var(--cream), white);
+}
+
+.events h2 {
+    text-align: center;
+    font-size: 3rem;
+    color: var(--dark-pink);
+    margin-bottom: 50px;
+}
+
+.events-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.event-item {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(248, 180, 196, 0.3);
+    min-width: 250px;
+    flex: 1 1 250px;
+    max-width: 300px;
+}
+
+.flower-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.event-item h3 {
+    font-size: 1.8rem;
+    color: var(--dark-pink);
+    margin-bottom: 10px;
+}
+
+.event-datetime {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.event-venue {
+    color: #888;
+}
+
+/* Venue */
+.venue-section {
+    padding: 80px 20px;
+    text-align: center;
+    background: white;
+}
+
+.venue-section h2 {
+    font-size: 3rem;
+    color: var(--dark-pink);
+    margin-bottom: 40px;
+}
+
+.venue-card h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.venue-card p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.directions-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--pink);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: all 0.3s;
+}
+
+.directions-btn:hover {
+    background: var(--dark-pink);
+    transform: scale(1.05);
+}
+
+/* Gallery */
+.gallery {
+    padding: 80px 20px;
+    background: var(--cream);
+}
+
+.gallery h2 {
+    text-align: center;
+    font-size: 3rem;
+    color: var(--dark-pink);
+    margin-bottom: 40px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.3s;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.03);
+}
+
+/* RSVP */
+.rsvp {
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--pink), var(--dark-pink));
+    color: white;
+}
+
+.rsvp h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.rsvp p {
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.rsvp-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: white;
+    color: var(--dark-pink);
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.rsvp-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Footer */
+footer {
+    padding: 50px 20px;
+    text-align: center;
+    background: white;
+}
+
+.couple-footer {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: var(--dark-pink);
+    margin-bottom: 10px;
+}
+
+.powered {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.powered a { color: var(--dark-pink); }
+
+@media (max-width: 768px) {
+    .hero { padding: 20px; }
+    .events-wrapper { flex-direction: column; align-items: center; }
+}

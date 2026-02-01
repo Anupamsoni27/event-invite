@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ couple_name }} - Wedding Invitation</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      {{ css_styles }}
+    </style>
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="subtitle">
+          {{ subtitle | default("You are cordially invited to") }}
+        </p>
+        <h1 class="couple-names">{{ couple_name }}</h1>
+        <p class="wedding-date">{{ event_date }}</p>
+      </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="countdown" id="countdown">
+      <div class="container">
+        <h2>Counting Down to Our Special Day</h2>
+        <div class="countdown-timer" data-date="{{ countdown_date }}">
+          <div class="countdown-item">
+            <span class="countdown-value" id="days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="minutes">00</span>
+            <span class="countdown-label">Minutes</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="seconds">00</span>
+            <span class="countdown-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story -->
+    {% if story_enabled %}
+    <section class="story">
+      <div class="container">
+        <h2>Our Story</h2>
+        <div class="story-content">
+          <p>
+            {{ story_text | default("Every love story is beautiful, but ours is
+            my favorite.") }}
+          </p>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- Events -->
+    <section class="events">
+      <div class="container">
+        <h2>Wedding Events</h2>
+        <div class="events-grid">
+          {% for event in sub_events %}
+          <div class="event-card">
+            <div class="event-icon">{{ event.icon | default("💒") }}</div>
+            <h3>{{ event.name }}</h3>
+            <p class="event-date">{{ event.date }}</p>
+            <p class="event-time">{{ event.time }}</p>
+            <p class="event-venue">{{ event.venue }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Venue -->
+    <section class="venue">
+      <div class="container">
+        <h2>Venue</h2>
+        <div class="venue-info">
+          <h3>{{ venue_name }}</h3>
+          <p>{{ venue_address }}</p>
+          {% if map_enabled and map_embed_url %}
+          <div class="map-container">
+            <iframe
+              src="{{ map_embed_url }}"
+              allowfullscreen=""
+              loading="lazy"
+            ></iframe>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    {% if gallery_enabled and gallery_images %}
+    <section class="gallery">
+      <div class="container">
+        <h2>Our Gallery</h2>
+        <div class="gallery-grid">
+          {% for image in gallery_images %}
+          <div class="gallery-item">
+            <img
+              src="{{ image.url }}"
+              alt="{{ image.caption | default('') }}"
+            />
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p class="footer-names">{{ couple_name }}</p>
+        <p class="footer-date">{{ event_date }}</p>
+        {% if not is_premium %}
+        <p class="powered-by">
+          Made with ❤️ by <a href="https://eventinvite.com">Event Invite</a>
+        </p>
+        {% endif %}
+      </div>
+    </footer>
+
+    <!-- Countdown Script -->
+    <script>
+      const countdownDate = new Date("{{ countdown_date }}").getTime();
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = countdownDate - now;
+
+        if (distance < 0) {
+          document.getElementById("countdown").innerHTML =
+            "<h2>The Big Day is Here! 🎉</h2>";
+          return;
+        }
+
+        document.getElementById("days").textContent = Math.floor(
+          distance / (1000 * 60 * 60 * 24),
+        );
+        document.getElementById("hours").textContent = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        document.getElementById("minutes").textContent = Math.floor(
+          (distance % (1000 * 60 * 60)) / (1000 * 60),
+        );
+        document.getElementById("seconds").textContent = Math.floor(
+          (distance % (1000 * 60)) / 1000,
+        );
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    </script>
+  </body>
+</html>

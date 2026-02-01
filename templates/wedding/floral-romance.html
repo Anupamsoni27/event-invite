@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ couple_name }} - Wedding Invitation</title>
+    <meta name="description" content="You're invited to celebrate the wedding of {{ couple_name }}">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>{{ css_styles }}</style>
+</head>
+<body>
+    <!-- Floating Petals Animation -->
+    <div class="petals-container" id="petals"></div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="floral-frame">
+            <div class="corner top-left"></div>
+            <div class="corner top-right"></div>
+            <div class="corner bottom-left"></div>
+            <div class="corner bottom-right"></div>
+        </div>
+        <div class="hero-content">
+            <p class="save-the-date">Save the Date</p>
+            <h1 class="couple-names">{{ couple_name }}</h1>
+            <div class="date-display">
+                <span class="day">{{ event_date.split()[0] if event_date else '01' }}</span>
+                <span class="month-year">{{ event_date }}</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Invitation Text -->
+    <section class="invitation">
+        <div class="divider">🌸</div>
+        <p class="invite-text">{{ invitation_text | default("Together with their families, request the pleasure of your company at the celebration of their marriage") }}</p>
+        <div class="divider">🌸</div>
+    </section>
+
+    <!-- Events -->
+    <section class="events">
+        <h2>Celebration Details</h2>
+        <div class="events-wrapper">
+            {% for event in sub_events %}
+            <div class="event-item">
+                <span class="flower-icon">🌷</span>
+                <h3>{{ event.name }}</h3>
+                <p class="event-datetime">{{ event.date }} at {{ event.time }}</p>
+                <p class="event-venue">{{ event.venue }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section class="venue-section">
+        <h2>Venue</h2>
+        <div class="venue-card">
+            <h3>{{ venue_name }}</h3>
+            <p>{{ venue_address }}</p>
+            {% if map_embed_url %}
+            <a href="{{ map_link | default('#') }}" target="_blank" class="directions-btn">Get Directions</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    {% if gallery_enabled and gallery_images %}
+    <section class="gallery">
+        <h2>Our Moments</h2>
+        <div class="gallery-grid">
+            {% for img in gallery_images[:6] %}
+            <div class="gallery-item"><img src="{{ img.url }}" alt="{{ img.caption | default('') }}"></div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- RSVP -->
+    <section class="rsvp">
+        <h2>RSVP</h2>
+        <p>Kindly respond by {{ rsvp_date | default('the 15th of next month') }}</p>
+        <a href="mailto:{{ rsvp_email | default('rsvp@example.com') }}" class="rsvp-btn">Send RSVP</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="couple-footer">{{ couple_name }}</p>
+        <p>{{ event_date }}</p>
+        {% if not is_premium %}
+        <p class="powered">Made with 💐 by <a href="https://eventinvite.com">Event Invite</a></p>
+        {% endif %}
+    </footer>
+
+    <script>
+        // Floating petals
+        const container = document.getElementById('petals');
+        const petals = ['🌸', '🌺', '🌷', '💮'];
+        for (let i = 0; i < 15; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.textContent = petals[Math.floor(Math.random() * petals.length)];
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDelay = Math.random() * 5 + 's';
+            petal.style.animationDuration = (5 + Math.random() * 5) + 's';
+            container.appendChild(petal);
+        }
+    </script>
+</body>
+</html>

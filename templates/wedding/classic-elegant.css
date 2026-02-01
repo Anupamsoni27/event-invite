@@ -1,0 +1,315 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #d4a574;
+  --secondary: #2c2c2c;
+  --text: #333;
+  --light: #f8f5f2;
+  --white: #ffffff;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Playfair Display", serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  background: url('{{ hero_image | default("https://images.unsplash.com/photo-1519741497674-611481863552?w=1920") }}')
+    center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+  color: var(--white);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  animation: fadeIn 1.5s ease;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.couple-names {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 400;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.wedding-date {
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+
+/* Countdown */
+.countdown {
+  padding: 80px 20px;
+  background: var(--primary);
+  text-align: center;
+  color: var(--white);
+}
+
+.countdown h2 {
+  margin-bottom: 40px;
+  font-size: 2rem;
+}
+
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.countdown-item {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 30px;
+  border-radius: 10px;
+  min-width: 120px;
+}
+
+.countdown-value {
+  display: block;
+  font-size: 3rem;
+  font-weight: bold;
+  font-family: "Playfair Display", serif;
+}
+
+.countdown-label {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Story */
+.story {
+  padding: 100px 20px;
+  background: var(--light);
+  text-align: center;
+}
+
+.story h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: var(--primary);
+}
+
+.story-content {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 2;
+}
+
+/* Events */
+.events {
+  padding: 100px 20px;
+  background: var(--white);
+}
+
+.events h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 60px;
+  color: var(--secondary);
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.event-card {
+  background: var(--light);
+  padding: 40px 30px;
+  border-radius: 15px;
+  text-align: center;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.event-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.event-card h3 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.event-date,
+.event-time {
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.event-venue {
+  color: #666;
+}
+
+/* Venue */
+.venue {
+  padding: 100px 20px;
+  background: var(--secondary);
+  color: var(--white);
+  text-align: center;
+}
+
+.venue h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+}
+
+.venue-info h3 {
+  font-size: 1.8rem;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.map-container {
+  margin-top: 40px;
+  border-radius: 15px;
+  overflow: hidden;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 400px;
+  border: none;
+}
+
+/* Gallery */
+.gallery {
+  padding: 100px 20px;
+  background: var(--white);
+}
+
+.gallery h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 60px;
+  color: var(--secondary);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+
+.gallery-item img:hover {
+  transform: scale(1.02);
+}
+
+/* Footer */
+footer {
+  padding: 60px 20px;
+  background: var(--primary);
+  color: var(--white);
+  text-align: center;
+}
+
+.footer-names {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.footer-date {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.powered-by {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.powered-by a {
+  color: var(--white);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .countdown-item {
+    min-width: 80px;
+    padding: 20px;
+  }
+
+  .countdown-value {
+    font-size: 2rem;
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content .subtitle {
+    font-size: 1rem;
+  }
+}

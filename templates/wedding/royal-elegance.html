@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ couple_name }} - Royal Wedding Invitation</title>
+    <meta name="description" content="The Royal Wedding of {{ couple_name }} - {{ event_date }}">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+    <style>{{ css_styles }}</style>
+</head>
+<body>
+    <!-- Ornate Hero -->
+    <section class="hero">
+        <div class="royal-border"></div>
+        <div class="hero-content">
+            <div class="crest">👑</div>
+            <p class="announcement">The pleasure of your company is requested</p>
+            <h1>{{ couple_name }}</h1>
+            <p class="wedding-type">{{ subtitle | default("A Royal Celebration of Love") }}</p>
+            <div class="date-ornament">
+                <span class="ornament">◆</span>
+                <span class="date">{{ event_date }}</span>
+                <span class="ornament">◆</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="countdown-section">
+        <div class="container">
+            <h2>Until The Ceremony</h2>
+            <div class="countdown">
+                <div class="counter"><span id="days">00</span><label>Days</label></div>
+                <div class="counter"><span id="hours">00</span><label>Hours</label></div>
+                <div class="counter"><span id="minutes">00</span><label>Minutes</label></div>
+                <div class="counter"><span id="seconds">00</span><label>Seconds</label></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events -->
+    <section class="events-section">
+        <h2>Festivities</h2>
+        <div class="events-grid">
+            {% for event in sub_events %}
+            <div class="event-box">
+                <div class="event-icon">{{ event.icon | default("✦") }}</div>
+                <h3>{{ event.name }}</h3>
+                <p class="event-date">{{ event.date }}</p>
+                <p class="event-time">{{ event.time }}</p>
+                <p class="event-venue">{{ event.venue }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Venue -->
+    <section class="venue-section">
+        <div class="venue-content">
+            <h2>The Grand Venue</h2>
+            <h3>{{ venue_name }}</h3>
+            <p>{{ venue_address }}</p>
+            {% if map_embed_url %}
+            <iframe src="{{ map_embed_url }}" loading="lazy" allowfullscreen></iframe>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    {% if gallery_enabled and gallery_images %}
+    <section class="gallery-section">
+        <h2>Royal Gallery</h2>
+        <div class="gallery-masonry">
+            {% for img in gallery_images[:8] %}
+            <div class="gallery-item"><img src="{{ img.url }}" alt="{{ img.caption | default('') }}"></div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- RSVP -->
+    <section class="rsvp-section">
+        <h2>Reply Card</h2>
+        <p>Kindly favor us with your reply by {{ rsvp_date | default('the designated date') }}</p>
+        <a href="mailto:{{ rsvp_email | default('rsvp@example.com') }}" class="rsvp-button">RSVP Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-crest">👑</div>
+        <p class="footer-names">{{ couple_name }}</p>
+        <p>{{ event_date }}</p>
+        {% if not is_premium %}
+        <p class="credit">Crafted by <a href="https://eventinvite.com">Event Invite</a></p>
+        {% endif %}
+    </footer>
+
+    <script>
+        const target = new Date("{{ countdown_date }}").getTime();
+        setInterval(() => {
+            const diff = target - Date.now();
+            if (diff < 0) return;
+            document.getElementById('days').textContent = Math.floor(diff / 86400000);
+            document.getElementById('hours').textContent = Math.floor((diff % 86400000) / 3600000);
+            document.getElementById('minutes').textContent = Math.floor((diff % 3600000) / 60000);
+            document.getElementById('seconds').textContent = Math.floor((diff % 60000) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>

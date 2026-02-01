@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ couple_name }} - Wedding</title>
+    <meta name="description" content="Join us for the wedding of {{ couple_name }}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>{{ css_styles }}</style>
+</head>
+<body>
+    <!-- Split Hero -->
+    <section class="hero">
+        <div class="hero-left">
+            <img src="{{ hero_image | default('https://images.unsplash.com/photo-1519741497674-611481863552?w=800') }}" alt="Couple">
+        </div>
+        <div class="hero-right">
+            <p class="label">Wedding Invitation</p>
+            <h1>{{ couple_name }}</h1>
+            <p class="date">{{ event_date }}</p>
+            <a href="#details" class="scroll-cta">View Details ↓</a>
+        </div>
+    </section>
+
+    <!-- Details -->
+    <section id="details" class="details">
+        <div class="details-grid">
+            <div class="detail-card">
+                <span class="icon">📅</span>
+                <h3>When</h3>
+                <p>{{ event_date }}<br>{{ event_time | default('') }}</p>
+            </div>
+            <div class="detail-card">
+                <span class="icon">📍</span>
+                <h3>Where</h3>
+                <p>{{ venue_name }}<br>{{ venue_address }}</p>
+            </div>
+            <div class="detail-card">
+                <span class="icon">👔</span>
+                <h3>Dress Code</h3>
+                <p>{{ dress_code | default('Formal Attire') }}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events -->
+    {% if sub_events %}
+    <section class="schedule">
+        <h2>Schedule</h2>
+        <div class="schedule-list">
+            {% for event in sub_events %}
+            <div class="schedule-item">
+                <div class="time">{{ event.time }}</div>
+                <div class="info">
+                    <h3>{{ event.name }}</h3>
+                    <p>{{ event.venue }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Map -->
+    {% if map_embed_url %}
+    <section class="map-section">
+        <iframe src="{{ map_embed_url }}" loading="lazy" allowfullscreen></iframe>
+    </section>
+    {% endif %}
+
+    <!-- Footer -->
+    <footer>
+        <h2>See you there!</h2>
+        <p>{{ couple_name }}</p>
+        {% if not is_premium %}
+        <p class="credit">Made with <a href="https://eventinvite.com">Event Invite</a></p>
+        {% endif %}
+    </footer>
+</body>
+</html>

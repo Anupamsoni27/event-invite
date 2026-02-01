@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ couple_name }} - Wedding Invitation</title>
+    <meta name="description" content="You're invited to celebrate the wedding of {{ couple_name }} on {{ event_date }}">
+    <meta property="og:title" content="{{ couple_name }} - Wedding Invitation">
+    <meta property="og:description" content="Join us for our special day - {{ event_date }}">
+    <meta property="og:image" content="{{ hero_image | default('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>{{ css_styles }}</style>
+</head>
+<body>
+    <!-- Hero -->
+    <section class="hero" style="background-image: url('{{ hero_image | default('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920') }}')">
+        <div class="hero-content">
+            <span class="date-badge">{{ event_date }}</span>
+            <h1>{{ couple_name }}</h1>
+            <p class="tagline">{{ subtitle | default("We're getting married") }}</p>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="countdown-section">
+        <h2>The Big Day</h2>
+        <div class="countdown" data-date="{{ countdown_date }}">
+            <div class="time-unit"><span id="days">00</span><label>Days</label></div>
+            <div class="time-unit"><span id="hours">00</span><label>Hours</label></div>
+            <div class="time-unit"><span id="minutes">00</span><label>Min</label></div>
+            <div class="time-unit"><span id="seconds">00</span><label>Sec</label></div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    {% if sub_events %}
+    <section class="timeline">
+        <h2>Wedding Events</h2>
+        <div class="timeline-container">
+            {% for event in sub_events %}
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="event-date">{{ event.date }}</span>
+                    <h3>{{ event.name }}</h3>
+                    <p>{{ event.time }} • {{ event.venue }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Location -->
+    <section class="location">
+        <h2>Venue</h2>
+        <div class="location-card">
+            <h3>{{ venue_name }}</h3>
+            <p>{{ venue_address }}</p>
+            {% if map_embed_url %}
+            <iframe src="{{ map_embed_url }}" loading="lazy" allowfullscreen></iframe>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="hashtag">{{ hashtag | default('#' + couple_name.replace(' ', '').replace('&', 'And')) }}</p>
+        <p>{{ couple_name }} • {{ event_date }}</p>
+        {% if not is_premium %}
+        <p class="credit">Powered by <a href="https://eventinvite.com">Event Invite</a></p>
+        {% endif %}
+    </footer>
+
+    <script>
+        const countdownDate = new Date("{{ countdown_date }}").getTime();
+        const timer = setInterval(() => {
+            const now = Date.now();
+            const diff = countdownDate - now;
+            if (diff < 0) { clearInterval(timer); return; }
+            document.getElementById("days").textContent = Math.floor(diff / 86400000);
+            document.getElementById("hours").textContent = Math.floor((diff % 86400000) / 3600000);
+            document.getElementById("minutes").textContent = Math.floor((diff % 3600000) / 60000);
+            document.getElementById("seconds").textContent = Math.floor((diff % 60000) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>

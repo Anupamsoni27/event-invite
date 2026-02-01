@@ -1,0 +1,242 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --black: #1a1a1a;
+    --white: #ffffff;
+    --gray: #666;
+    --light: #f5f5f5;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--black);
+    background: var(--white);
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+.hero {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.5));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.date-badge {
+    display: inline-block;
+    padding: 8px 24px;
+    border: 1px solid rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.tagline {
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    animation: bounce 2s infinite;
+    font-size: 1.5rem;
+    z-index: 1;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+.countdown-section {
+    padding: 80px 20px;
+    text-align: center;
+    background: var(--black);
+    color: var(--white);
+}
+
+.countdown-section h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.time-unit {
+    text-align: center;
+}
+
+.time-unit span {
+    display: block;
+    font-size: 3.5rem;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.time-unit label {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.timeline {
+    padding: 100px 20px;
+    background: var(--light);
+}
+
+.timeline h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 60px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.timeline-container {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 40px;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--black);
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 50px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -36px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background: var(--black);
+    border-radius: 50%;
+}
+
+.timeline-content .event-date {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+}
+
+.timeline-content h3 {
+    font-size: 1.5rem;
+    margin: 5px 0 10px;
+}
+
+.timeline-content p {
+    color: var(--gray);
+}
+
+.location {
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.location h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.location-card {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.location-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.location-card p {
+    color: var(--gray);
+    margin-bottom: 30px;
+}
+
+.location-card iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+    filter: grayscale(1);
+}
+
+footer {
+    padding: 60px 20px;
+    text-align: center;
+    background: var(--black);
+    color: var(--white);
+}
+
+.hashtag {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.credit {
+    margin-top: 30px;
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.credit a {
+    color: inherit;
+}
+
+@media (max-width: 768px) {
+    .countdown { gap: 20px; }
+    .time-unit span { font-size: 2.5rem; }
+}
