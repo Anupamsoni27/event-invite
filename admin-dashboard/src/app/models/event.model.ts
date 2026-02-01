@@ -28,6 +28,7 @@ export interface EventUpdate {
   title?: string;
   event_type?: string;
   primary_date?: string;
+  template_id?: string;
 }
 
 export interface EventConfigUpdate {

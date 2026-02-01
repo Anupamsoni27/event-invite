@@ -1014,6 +1014,53 @@ export class EventEditorComponent implements OnInit, OnDestroy {
   selectTemplate(template: Template): void {
     this.selectedTemplate = template;
     this.eventForm.patchValue({ template_id: template.id });
+    
+    // Auto-create/save event when template is selected (if basic info is filled)
+    this.autoCreateEventOnTemplateSelect();
+  }
+
+  private autoCreateEventOnTemplateSelect(): void {
+    const formValue = this.eventForm.value;
+    
+    // Need at least title, slug, and template to create
+    if (!formValue.title || !formValue.slug || !formValue.template_id) {
+      return;
+    }
+
+    if (this.eventId) {
+      // Event already exists, just update template and refresh
+      this.eventService.update(this.eventId, {
+        template_id: formValue.template_id
+      }).subscribe({
+        next: () => {
+          this.refreshPreviewWithTimestamp();
+        }
+      });
+    } else {
+      // Create new event draft
+      this.saving = true;
+      const createData: EventCreate = {
+        title: formValue.title,
+        slug: formValue.slug,
+        event_type: formValue.event_type,
+        primary_date: formValue.primary_date,
+        template_id: formValue.template_id
+      };
+
+      this.eventService.create(createData).subscribe({
+        next: event => {
+          this.eventId = event.id;
+          this.saving = false;
+          // Update URL to edit mode without full reload
+          this.router.navigate(['/dashboard/events', event.id], { replaceUrl: true });
+          // Initialize preview
+          this.updatePreviewUrl();
+        },
+        error: () => {
+          this.saving = false;
+        }
+      });
+    }
   }
 
   clearTemplate(): void {
