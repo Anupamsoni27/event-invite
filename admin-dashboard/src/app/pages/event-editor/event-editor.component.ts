@@ -1,10 +1,11 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, FormArray, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { EventService, TemplateService } from '../../services';
 import { Event, EventCreate, Template } from '../../models';
+import { debounceTime, distinctUntilChanged, Subject, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-event-editor',
@@ -829,7 +830,7 @@ import { Event, EventCreate, Template } from '../../models';
     }
   `]
 })
-export class EventEditorComponent implements OnInit {
+export class EventEditorComponent implements OnInit, OnDestroy {
   private fb = inject(FormBuilder);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
@@ -850,6 +851,8 @@ export class EventEditorComponent implements OnInit {
   publishedUrl = '';
   previewUrl: SafeResourceUrl | null = null;
   private sanitizer = inject(DomSanitizer);
+  private formChangeSubscription: Subscription | null = null;
+  private autoSaveInProgress = false;
 
   eventForm: FormGroup = this.fb.group({
     title: ['', Validators.required],
@@ -894,6 +897,56 @@ export class EventEditorComponent implements OnInit {
       this.isEditMode = true;
       this.eventId = eventId;
       this.loadEvent(eventId);
+    }
+
+    // Auto-refresh preview on form changes (debounced)
+    this.setupAutoRefresh();
+  }
+
+  ngOnDestroy(): void {
+    if (this.formChangeSubscription) {
+      this.formChangeSubscription.unsubscribe();
+    }
+  }
+
+  private setupAutoRefresh(): void {
+    // Watch all form changes and auto-save/refresh with debounce
+    this.formChangeSubscription = this.eventForm.valueChanges
+      .pipe(
+        debounceTime(1500), // Wait 1.5 seconds after user stops typing
+        distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr))
+      )
+      .subscribe(() => {
+        this.autoSaveAndRefresh();
+      });
+  }
+
+  private autoSaveAndRefresh(): void {
+    // Only auto-save if we have an eventId (event already created)
+    if (!this.eventId || this.autoSaveInProgress || this.saving) return;
+    
+    this.autoSaveInProgress = true;
+    const formValue = this.eventForm.value;
+
+    // Update the config to refresh preview
+    this.eventService.updateConfig(this.eventId, formValue.config).subscribe({
+      next: () => {
+        this.autoSaveInProgress = false;
+        // Force iframe refresh by updating the URL with a timestamp
+        this.refreshPreviewWithTimestamp();
+      },
+      error: () => {
+        this.autoSaveInProgress = false;
+      }
+    });
+  }
+
+  private refreshPreviewWithTimestamp(): void {
+    if (this.eventId) {
+      const slug = this.eventForm.get('slug')?.value;
+      const timestamp = Date.now();
+      const url = `http://localhost:8000/api/v1/public/events/${slug}/preview?t=${timestamp}`;
+      this.previewUrl = this.sanitizer.bypassSecurityTrustResourceUrl(url);
     }
   }
 
